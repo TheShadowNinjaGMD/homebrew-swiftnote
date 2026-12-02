@@ -1,10 +1,10 @@
 cask "swiftnote" do
-  version "1.2.2"
-  sha256 "e37bf2718824c64e1bf24e27dd9133547944ba047fe126532bf165c35b472fbe"
+  version "1.3.0"
+  sha256 "dc3dbf9778c06d80a3b85b101790028c9765224d100f7060f8685470745d1881"
 
   url "https://github.com/TheShadowNinjaGMD/SwiftNote/releases/download/v#{version}/SwiftNote-#{version}.zip"
   name "SwiftNote"
-  desc "Menu bar notes app with live Markdown, sticky notes and dictation"
+  desc "Quick-note app that lives in the macOS menu bar"
   homepage "https://github.com/TheShadowNinjaGMD/SwiftNote"
 
   livecheck do
@@ -12,19 +12,20 @@ cask "swiftnote" do
     strategy :github_latest
   end
 
+  # SwiftNote updates itself with Sparkle.
   auto_updates true
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "SwiftNote.app"
 
-  # Not notarised yet: clear the quarantine flag so macOS opens it the first time.
-  postflight do
+  # SwiftNote isn't notarised yet, so macOS would otherwise refuse to open it the first time.
+  postflight_steps do
     system_command "/usr/bin/xattr",
                    args: ["-dr", "com.apple.quarantine", "#{appdir}/SwiftNote.app"],
-                   must_succeed: false
+                   sudo: false
   end
 
-  # Your own data (notes, presets) is deliberately left in place.
+  # Your notes in ~/Library/Application Support/SwiftNote and ~/Desktop/Swiftnote are deliberately left alone.
   zap trash: [
     "~/Library/Caches/com.anaypatro.SwiftNote",
     "~/Library/Preferences/com.anaypatro.SwiftNote.plist",
