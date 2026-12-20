@@ -1,6 +1,6 @@
 cask "swiftnote" do
-  version "1.5.4"
-  sha256 "75c1ad1cb7833e2f17628edd46b8f0a1bc211b74af8fbd90cceddcdeb322dd50"
+  version "1.5.7"
+  sha256 "3feac70eee80d8ad96a9fa27b0c42e5f77011024d3b1a209ee97ffbcbf739094"
 
   url "https://github.com/TheShadowNinjaGMD/SwiftNote/releases/download/v#{version}/SwiftNote-#{version}.zip"
   name "SwiftNote"
@@ -22,7 +22,7 @@ cask "swiftnote" do
   # SwiftNote isn't notarised yet, so macOS would otherwise refuse to open it the first time.
   postflight_steps do
     system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/SwiftNote.app"],
+                   args: ["-dr", "com.apple.quarantine", "/Applications/SwiftNote.app"],
                    must_succeed: false
   end
 
