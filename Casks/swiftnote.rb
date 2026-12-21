@@ -1,6 +1,6 @@
 cask "swiftnote" do
-  version "1.5.7"
-  sha256 "3feac70eee80d8ad96a9fa27b0c42e5f77011024d3b1a209ee97ffbcbf739094"
+  version "1.6.0"
+  sha256 "187e118027c93905e909cc4ef072e674da32c8166302a7ab70386958984f6e7d"
 
   url "https://github.com/TheShadowNinjaGMD/SwiftNote/releases/download/v#{version}/SwiftNote-#{version}.zip"
   name "SwiftNote"
@@ -19,12 +19,11 @@ cask "swiftnote" do
 
   app "SwiftNote.app"
 
-  # SwiftNote isn't notarised yet, so macOS would otherwise refuse to open it the first time.
-  postflight_steps do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "/Applications/SwiftNote.app"],
-                   must_succeed: false
-  end
+  caveats <<~EOS
+    SwiftNote isn't notarised yet, so macOS may refuse to open it the first time.
+    If that happens, run this once:
+      xattr -dr com.apple.quarantine /Applications/SwiftNote.app
+  EOS
 
   # Your notes in ~/Library/Application Support/SwiftNote and ~/Desktop/Swiftnote are deliberately left alone.
   zap trash: [
