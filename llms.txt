@@ -1,0 +1,10 @@
+# Homebrew swiftnote
+
+> Homebrew tap for SwiftNote, a menu bar notes app for Mac. brew install --cask TheShadowNinjaGMD/swiftnote/swiftnote
+
+Homebrew swiftnote is a free, open-source Homebrew tap by TheShadowNinjaGMD.
+
+## Links
+
+- [Source code](https://github.com/TheShadowNinjaGMD/homebrew-swiftnote): the repository, including the README and licence
+- [More projects by TheShadowNinjaGMD](https://theshadowninjagmd.github.io/): portfolio of apps, games and tools
