@@ -1,6 +1,6 @@
 cask "swiftnote" do
-  version "1.6.1"
-  sha256 "eea3f2792880b96ae0788d0bb54d5169eebf8fe0f1699f7e3c17b51c3cebbeca"
+  version "1.6.8"
+  sha256 "24f523b5a0fe4471cca2bd72f4eca8e21cb96222fe76014895c064e0b58a6109"
 
   url "https://github.com/TheShadowNinjaGMD/SwiftNote/releases/download/v#{version}/SwiftNote-#{version}.zip"
   name "SwiftNote"
